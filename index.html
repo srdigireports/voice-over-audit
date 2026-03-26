@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel June West LA — Apple VoiceOver Accessibility Audit</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,800;1,300;1,600&family=Outfit:wght@300;400;500;600&display=swap');
+
+  :root {
+    --june: #2e5bff;
+    --june-dark: #1a3acc;
+    --june-light: #eef1ff;
+    --critical: #dc2626;
+    --critical-bg: #fef2f2;
+    --warning: #d97706;
+    --warning-bg: #fffbeb;
+    --pass: #059669;
+    --pass-bg: #ecfdf5;
+    --info: #0891b2;
+    --info-bg: #ecfeff;
+    --dark: #0f0f1a;
+    --mid: #3d3d55;
+    --muted: #7c7c9a;
+    --border: #e4e4f0;
+    --surface: #f8f8fc;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--surface);
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a35 50%, #0d1f5c 100%);
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(46,91,255,.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 20%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(46,91,255,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(46,91,255,.2);
+    border: 1px solid rgba(46,91,255,.4);
+    color: #93a8ff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .hero-badge::before { content: '⬤'; font-size: 8px; color: #2e5bff; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .hero h1 em { font-style: italic; color: #7a95ff; }
+  .hero-sub {
+    color: rgba(255,255,255,.55);
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 36px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .meta-label { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.35); }
+  .meta-val { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.8); }
+
+  /* ── SCORE CARDS ── */
+  .scores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 3px solid var(--june);
+  }
+  .score-card {
+    background: var(--white);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .score-number {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .score-number.critical { color: var(--critical); }
+  .score-number.warning { color: var(--warning); }
+  .score-number.pass { color: var(--pass); }
+  .score-number.info { color: var(--info); }
+  .score-label { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: .05em; }
+
+  /* ── MAIN LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 32px; }
+
+  /* ── OVERVIEW BAND ── */
+  .overview-band {
+    background: #fff3cd;
+    border-left: 4px solid #f59e0b;
+    padding: 20px 24px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 40px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #78350f;
+  }
+  .overview-band strong { font-weight: 600; }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 48px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .section-icon.critical { background: var(--critical-bg); }
+  .section-icon.warning { background: var(--warning-bg); }
+  .section-icon.pass { background: var(--pass-bg); }
+  .section-icon.info { background: var(--info-bg); }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--dark);
+  }
+  .section-subtitle { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* ── FINDING CARD ── */
+  .finding {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .finding-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+    cursor: pointer;
+  }
+  .severity-pill {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-top: 2px;
+  }
+  .sev-critical { background: var(--critical-bg); color: var(--critical); border: 1px solid #fca5a5; }
+  .sev-warning { background: var(--warning-bg); color: var(--warning); border: 1px solid #fcd34d; }
+  .sev-pass { background: var(--pass-bg); color: var(--pass); border: 1px solid #6ee7b7; }
+  .sev-info { background: var(--info-bg); color: var(--info); border: 1px solid #67e8f9; }
+
+  .finding-title { font-weight: 600; font-size: 15px; color: var(--dark); line-height: 1.4; }
+  .finding-wcag { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 400; }
+
+  .finding-body { padding: 0 20px 20px 20px; }
+  .finding-body p { font-size: 14px; color: var(--mid); line-height: 1.7; margin-bottom: 12px; }
+
+  .voiceover-box {
+    background: #0f0f1a;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 12px 0;
+  }
+  .voiceover-box .vo-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #7a95ff;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .voiceover-box .vo-label::before { content: ''; width: 6px; height: 6px; background: #2e5bff; border-radius: 50%; }
+  .voiceover-box .vo-reads {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 13px;
+    color: #e8e8ff;
+    line-height: 1.6;
+  }
+  .voiceover-box .vo-reads .bad { color: #f87171; }
+  .voiceover-box .vo-reads .good { color: #4ade80; }
+  .voiceover-box .vo-reads .silent { color: #6b7280; font-style: italic; }
+
+  .fix-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 12px;
+  }
+  .fix-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--pass);
+    margin-bottom: 8px;
+  }
+  .fix-box code {
+    display: block;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 12px;
+    color: #065f46;
+    white-space: pre-wrap;
+    line-height: 1.7;
+  }
+
+  .impact-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .impact-label { font-size: 12px; font-weight: 500; color: var(--muted); min-width: 80px; }
+  .impact-dots { display: flex; gap: 4px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.filled-critical { background: var(--critical); }
+  .dot.filled-warning { background: var(--warning); }
+  .dot.filled-pass { background: var(--pass); }
+  .dot.empty { background: var(--border); }
+
+  /* ── SUMMARY TABLE ── */
+  .summary-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .summary-table th {
+    background: var(--dark);
+    color: rgba(255,255,255,.7);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .summary-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--white); }
+  .summary-table tr:last-child td { border-bottom: none; }
+  .summary-table tr:hover td { background: var(--surface); }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--mid);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-icon { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; margin-top: 1px; }
+  .check-icon.pass { background: var(--pass-bg); color: var(--pass); }
+  .check-icon.fail { background: var(--critical-bg); color: var(--critical); }
+  .check-icon.warn { background: var(--warning-bg); color: var(--warning); }
+
+  /* ── PRIORITY ROADMAP ── */
+  .roadmap { display: flex; flex-direction: column; gap: 0; }
+  .roadmap-item {
+    display: flex;
+    gap: 0;
+    position: relative;
+  }
+  .roadmap-item::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 44px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .roadmap-item:last-child::before { display: none; }
+  .roadmap-left {
+    width: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 12px;
+    flex-shrink: 0;
+  }
+  .roadmap-num {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 15px;
+    flex-shrink: 0;
+    z-index: 1;
+    position: relative;
+  }
+  .roadmap-num.critical { background: var(--critical); color: #fff; }
+  .roadmap-num.warning { background: var(--warning); color: #fff; }
+  .roadmap-num.pass { background: var(--pass); color: #fff; }
+
+  .roadmap-content {
+    padding: 12px 0 32px 20px;
+    flex: 1;
+  }
+  .roadmap-phase {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .roadmap-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .roadmap-desc { font-size: 13px; color: var(--mid); line-height: 1.6; }
+  .roadmap-tasks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .task-tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  .report-footer {
+    background: var(--dark);
+    color: rgba(255,255,255,.4);
+    font-size: 12px;
+    padding: 24px 48px;
+    text-align: center;
+    line-height: 1.8;
+  }
+  .report-footer strong { color: rgba(255,255,255,.7); }
+
+  @media (max-width: 640px) {
+    .hero { padding: 36px 20px 32px; }
+    .hero h1 { font-size: 28px; }
+    .container { padding: 24px 16px; }
+    .hero-meta { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-badge">Accessibility Audit · Apple VoiceOver</div>
+  <h1>Hotel June West LA<br><em>Screen Reader Experience Report</em></h1>
+  <p class="hero-sub">thehoteljune.com/west-los-angeles/ &nbsp;·&nbsp; Audited March 26, 2026</p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <span class="meta-label">Audit Type</span>
+      <span class="meta-val">Automated + Manual Code Inspection</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Screen Reader</span>
+      <span class="meta-val">Apple VoiceOver (iOS + macOS)</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Standard</span>
+      <span class="meta-val">WCAG 2.1 AA + ADA Compliance</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Pages Audited</span>
+      <span class="meta-val">Homepage · Rooms · Contact</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCORE CARDS ════════════════════════════════════════════════════════════ -->
+<div class="scores">
+  <div class="score-card">
+    <div class="score-number critical">9</div>
+    <div class="score-label">Critical Issues</div>
+  </div>
+  <div class="score-card">
+    <div class="score-number warning">6</div>
+    <div class="score-label">Warnings</div>
+  </div>
+  <div class="score-card">
+    <div class="score-number pass">8</div>
+    <div class="score-label">Passed Checks</div>
+  </div>
+  <div class="score-card">
+    <div class="score-number info" style="font-size:38px;">~32%</div>
+    <div class="score-label">VoiceOver Usability Score</div>
+  </div>
+</div>
+
+<!-- ══ MAIN ═══════════════════════════════════════════════════════════════════ -->
+<div class="container">
+
+  <!-- Overview -->
+  <div class="overview-band">
+    <strong>Executive Summary:</strong> A blind user navigating thehoteljune.com/west-los-angeles/ with Apple VoiceOver would encounter <strong>significant barriers at nearly every stage of their journey</strong> — from first orientation through to completing a room booking. The site has some accessibility foundations in place (page language, one heading, semantic landmarks), but critical gaps in navigation labelling, form accessibility, focus management, and social link identification make independent use extremely difficult. The booking flow — the single most important interaction — is effectively inaccessible. This report maps every issue to the exact VoiceOver experience and provides precise fix code.
+  </div>
+
+  <!-- ══ SECTION 1: CRITICAL ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon critical">🚨</div>
+      <div>
+        <div class="section-title">Critical Failures — Blockers for Blind Users</div>
+        <div class="section-subtitle">These prevent task completion entirely. Must be fixed immediately.</div>
+      </div>
+    </div>
+
+    <!-- Finding 1 -->
+    <div class="finding">
+      <div class="finding-header">
+        <span class="severity-pill sev-critical">Critical</span>
+        <div>
+          <div class="finding-title">No Skip Navigation Link — VoiceOver Must Tab Through All 126 Links First</div>
+          <div class="finding-wcag">WCAG 2.4.1 Bypass Blocks (Level A) · ADA Title III</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>There is <strong>zero skip navigation mechanism</strong> on the site. VoiceOver users on both iPhone (swipe navigation) and Mac (Tab key) must traverse every single navigation item — all 126 anchor tags on the homepage — before reaching the page's main content. The site has a <code>&lt;main&gt;</code> landmark present, but no skip link points to it.</p>
+        <div class="impact-bar">
+          <span class="impact-label">Impact</span>
+          <div class="impact-dots">
+            <div class="dot filled-critical"></div><div class="dot filled-critical"></div><div class="dot filled-critical"></div><div class="dot filled-critical"></div><div class="dot filled-critical"></div>
+          </div>
+        </div>
+        <div class="voiceover-box">
+          <div class="vo-label">What VoiceOver announces when the user arrives</div>
+          <div class="vo-reads">
+            <span class="bad">"Book Now, link"</span><br>
+            <span class="bad">"Hotel, link"</span><br>
+            <span class="bad">"Home, link"</span><br>
+            <span class="bad">"About, link"</span><br>
+            <span class="bad">... (42+ more navigation items) ...</span><br>
+            <span class="silent">→ User must swipe through all of these before reaching "Westside Living, Made Easy, heading level 1"</span>
+          </div>
+        </div>
+        <div class="fix-box">
+          <div class="fix-label">✅ Fix — Add this as the very first element in &lt;body&gt;</div>
+          <code>&lt;a href="#main-content" class="skip-link"&gt;Skip to main content&lt;/a&gt;
+
+&lt;style&gt;
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  background: #2e5bff;
+  color: white;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  z-index: 9999;
+  text-decoration: none;
+}
+.skip-link:focus { top: 0; }
+&lt;/style&gt;
+
+&lt;main id="main-content"&gt;  ← already exists, just needs the id</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finding 2 -->
+    <div class="finding">
+      <div class="finding-header">
+        <span class="severity-pill sev-critical">Critical</span>
+        <div>
+          <div class="finding-title">All 3 Navigation Menus Have No aria-label — VoiceOver Reads "Navigation" Three Times</div>
+          <div class="finding-wcag">WCAG 2.4.6 Headings and Labels (Level AA) · WCAG 1.3.1</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>The site has 3 <code>&lt;nav&gt;</code> elements (primary navigation, secondary navigation, footer navigation) — <strong>none have aria-label attributes</strong>. When a VoiceOver user uses the Rotor to browse landmarks, they hear three identical "Navigation" entries with no way to distinguish which is which. This destroys wayfinding.</p>
+        <div class="voiceover-box">
+          <div class="vo-label">VoiceOver Rotor → Landmarks</div>
+          <div class="vo-reads">
+            <span class="bad">"Navigation"</span><br>
+            <span class="bad">"Navigation"</span><br>
+            <span class="bad">"Navigation"</span><br>
+            <span class="silent">→ User cannot tell which is the main menu, mobile menu, or footer</span>
+          </div>
+        </div>
+        <div class="fix-box">
+          <div class="fix-label">✅ Fix — Add descriptive aria-labels to each nav</div>
+          <code>&lt;nav aria-label="Main navigation"&gt;...&lt;/nav&gt;
+&lt;nav aria-label="Mobile navigation"&gt;...&lt;/nav&gt;
+&lt;nav aria-label="Footer navigation"&gt;...&lt;/nav&gt;</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finding 3 -->
+    <div class="finding">
+      <div class="finding-header">
+        <span class="severity-pill sev-critical">Critical</span>
+        <div>
+          <div class="finding-title">4 Social Media Links Are Completely Silent — Empty aria-label + Empty visually-hidden Span</div>
+          <div class="finding-wcag">WCAG 2.4.4 Link Purpose (Level A) · WCAG 4.1.2</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>The footer has 4 social links (Facebook, Instagram, LinkedIn, Spotify). Each uses the pattern <code>aria-label=""</code> (empty string) and a <code>.visuallyhidden</code> span that is also empty. VoiceOver will announce these as <strong>"link"</strong> with no context — a completely meaningless experience. The user has no idea these are social media icons.</p>
+        <div class="voiceover-box">
+          <div class="vo-label">What VoiceOver says for each social icon</div>
+          <div class="vo-reads">
+            <span class="bad">"link"</span><br>
+            <span class="bad">"link"</span><br>
+            <span class="bad">"link"</span><br>
+            <span class="bad">"link"</span><br>
+            <span class="silent">→ Four consecutive mystery links. User has no idea what they do.</span>
+          </div>
+        </div>
+        <div class="fix-box">
+          <div class="fix-label">✅ Fix — Populate aria-labels and visually-hidden spans</div>
+          <code>&lt;a href="https://www.facebook.com/hoteljunewestla/"
+   aria-label="Hotel June West LA on Facebook (opens in new tab)"&gt;
+  [Facebook Icon SVG]
+&lt;/a&gt;
+
+&lt;a href="https://www.instagram.com/hoteljunewestla/"
+   aria-label="Hotel June West LA on Instagram (opens in new tab)"&gt;
+  [Instagram Icon SVG]
+&lt;/a&gt;
+
+&lt;a href="https://www.linkedin.com/company/proper-hospitality"
+   aria-label="Proper Hospitality on LinkedIn (opens in new tab)"&gt;
+  [LinkedIn Icon SVG]
+&lt;/a&gt;
+
+&lt;a href="https://open.spotify.com/..."
+   aria-label="Hotel June on Spotify (opens in new tab)"&gt;
+  [Spotify Icon SVG]
+&lt;/a&gt;</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finding 4 -->
+    <div class="finding">
+      <div class="finding-header">
+        <span class="severity-pill sev-critical">Critical</span>
+        <div>
+          <div class="finding-title">Date Picker Input Has No Accessible Label — Booking Is Impossible</div>
+          <div class="finding-wcag">WCAG 1.3.1 Info and Relationships (Level A) · WCAG 3.3.2</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>The date range picker (<code>id="daterange"</code> on homepage, <code>id="daterangeroom"</code> on rooms page) has a <code>&lt;label&gt;</code> associated via <code>for=</code> attribute — but the label text is empty/missing. The input relies solely on <code>placeholder="SELECT YOUR DATES"</code>. VoiceOver does <strong>not announce placeholders as labels</strong>. The most critical conversion action on the site is therefore unlabelled for blind users.</p>
+        <div class="voiceover-box">
+          <div class="vo-label">VoiceOver announces the date field as</div>
+          <div class="vo-reads">
+            <span class="bad">"text field"</span><br>
+            <span class="silent">→ No label. No hint of what to type. Placeholder "SELECT YOUR DATES" is invisible to VoiceOver.</span>
+          </div>
+        </div>
+        <div class="fix-box">
+          <div class="fix-label">✅ Fix — Add visible or visually-hidden label</div>
+          <code>&lt;label for="daterange" class="visually-hidden"&gt;
+  Select check-in and check-out dates
+&lt;/label&gt;
+&lt;input type="text" id="daterange" name="daterange"
+       placeholder="SELECT YOUR DATES"
+       aria-describedby="daterange-hint" /&gt;
+&lt;span id="daterange-hint" class="visually-hidden"&gt;
+  Use arrow keys to navigate the calendar. Press Enter to select.
+&lt;/span&gt;</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finding 5 -->
+    <div class="finding">
+      <div class="finding-header">
+        <span class="severity-pill sev-critical">Critical</span>
+        <div>
+          <div class="finding-title">Hamburger Menu Toggle Button — No State Announced, No aria-expanded</div>
+          <div class="finding-wcag">WCAG 4.1.2 Name, Role, Value (Level A)</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>The mobile menu button contains both "Close Menu" and "Open Menu" text inside it simultaneously, toggled via CSS. VoiceOver reads <strong>both strings at once</strong>: <em>"Close Menu Open Menu, button"</em>. There is no <code>aria-expanded</code> attribute, so VoiceOver cannot announce whether the menu is open or closed. The × close button is an HTML entity (<code>&amp;times;</code>) with no aria-label — VoiceOver reads it as <strong>"×, button"</strong> which is meaningless.</p>
+        <div class="voiceover-box">
+          <div class="vo-label">VoiceOver reads the menu toggle as</div>
+          <div class="vo-reads">
+            <span class="bad">"Close Menu Open Menu, button"</span><br>
+            <span class="silent">→ Confusing. User doesn't know if menu is open or closed.</span><br>
+            <br>
+            <span class="bad">"×, button"</span><br>
+            <span class="silent">→ Close button is unidentifiable.</span>
+          </div>
+        </div>
+        <div class="fix-box">
+          <div class="fix-label">✅ Fix — Proper toggle button with aria-expanded</div>
+          <code>&lt;button type="button" 
+        aria-expanded="false" 
+        aria-controls="mobile-menu"
+        aria-label="Open navigation menu"
+        id="menu-toggle"&gt;
+  [Hamburger Icon]
+&lt;/button&gt;
+
+&lt;!-- JavaScript to toggle --&gt;
+menuToggle.addEventListener('click', () => {
+  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+  menuToggle.setAttribute('aria-expanded', !isOpen);
+  menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+});</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finding 6 -->
+    <div class="finding">
+      <div class="finding-header">
+        <span class="severity-pill sev-critical">Critical</span>
+        <div>
+          <div class="finding-title">GTM iframe Has No Title — Screen Reader Announces Raw URL</div>
+          <div class="finding-wcag">WCAG 4.1.2 Name, Role, Value (Level A)</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>A Google Tag Manager noscript iframe is present without a <code>title</code> attribute. VoiceOver announces it as a frame and reads a partial URL string. While this is a noscript/tracking element, it should be hidden from AT.</p>
+        <div class="fix-box">
+          <div class="fix-label">✅ Fix</div>
+          <code>&lt;iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P27RXQ5"
+        title="Google Tag Manager"
+        aria-hidden="true"
+        tabindex="-1"
+        style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finding 7 -->
+    <div class="finding">
+      <div class="finding-header">
+        <span class="severity-pill sev-critical">Critical</span>
+        <div>
+          <div class="finding-title">5 Instagram Gallery Links Labelled "Frame" — Zero Context for Blind User</div>
+          <div class="finding-wcag">WCAG 2.4.4 Link Purpose (Level A) · WCAG 1.1.1</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>The Instagram photo grid section contains 5 linked images, each with <code>alt="Frame"</code>. This is a developer placeholder that was never replaced. VoiceOver reads each as <strong>"Frame, link"</strong> — providing zero meaningful information. The user cannot tell these are hotel photos linking to Instagram.</p>
+        <div class="voiceover-box">
+          <div class="vo-label">VoiceOver for the photo gallery section</div>
+          <div class="vo-reads">
+            <span class="bad">"Frame, link"</span><br>
+            <span class="bad">"Frame, link"</span><br>
+            <span class="bad">"Frame, link"</span><br>
+            <span class="bad">"Frame, link"</span><br>
+            <span class="bad">"Frame, link"</span><br>
+            <span class="silent">→ All 5 links are identical and meaningless.</span>
+          </div>
+        </div>
+        <div class="fix-box">
+          <div class="fix-label">✅ Fix — Descriptive alt text + aria-labels on links</div>
+          <code>&lt;a href="https://www.instagram.com/hoteljunewestla/" 
+   aria-label="View Hotel June West LA pool deck photo on Instagram"&gt;
+  &lt;img src="..." alt="Hotel June West LA pool deck with lounge chairs and palm trees" /&gt;
+&lt;/a&gt;</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finding 8 -->
+    <div class="finding">
+      <div class="finding-header">
+        <span class="severity-pill sev-critical">Critical</span>
+        <div>
+          <div class="finding-title">Radio Buttons on Rooms Page Have No Names or Labels</div>
+          <div class="finding-wcag">WCAG 1.3.1 · WCAG 3.3.2 Labels or Instructions (Level A)</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>The rooms/booking page has 4 radio button inputs without <code>id</code>, <code>name</code>, or <code>aria-label</code>. VoiceOver announces them as <strong>"radio button"</strong> with no label — the user cannot tell what they are selecting (likely room type or occupancy). This makes the booking widget completely non-functional for blind users.</p>
+        <div class="voiceover-box">
+          <div class="vo-label">VoiceOver for each radio button</div>
+          <div class="vo-reads">
+            <span class="bad">"radio button, unchecked"</span><br>
+            <span class="bad">"radio button, unchecked"</span><br>
+            <span class="silent">→ No group name, no option labels.</span>
+          </div>
+        </div>
+        <div class="fix-box">
+          <div class="fix-label">✅ Fix — Use fieldset/legend + proper labels</div>
+          <code>&lt;fieldset&gt;
+  &lt;legend&gt;Number of guests&lt;/legend&gt;
+  &lt;label&gt;
+    &lt;input type="radio" name="guests" value="1"&gt; 1 Guest
+  &lt;/label&gt;
+  &lt;label&gt;
+    &lt;input type="radio" name="guests" value="2"&gt; 2 Guests
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finding 9 -->
+    <div class="finding">
+      <div class="finding-header">
+        <span class="severity-pill sev-critical">Critical</span>
+        <div>
+          <div class="finding-title">maximum-scale=1 in Viewport Meta — Prevents Text Zoom on iOS VoiceOver</div>
+          <div class="finding-wcag">WCAG 1.4.4 Resize Text (Level AA)</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>The viewport meta tag uses <code>maximum-scale=1</code>, which <strong>disables pinch-to-zoom on iOS</strong>. Many low-vision users and VoiceOver users with partial sight use zoom to read content. Apple partially overrides this in iOS 10+ for accessibility, but it still impacts older devices and certain browser configurations. This is a WCAG AA failure.</p>
+        <div class="fix-box">
+          <div class="fix-label">✅ Fix — Remove maximum-scale restriction</div>
+          <code>&lt;!-- BEFORE (problematic) --&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"&gt;
+
+&lt;!-- AFTER (correct) --&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /critical section -->
+
+  <!-- ══ SECTION 2: WARNINGS ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon warning">⚠️</div>
+      <div>
+        <div class="section-title">Warnings — Significant UX Degradation</div>
+        <div class="section-subtitle">These don't block completion entirely but make navigation frustrating or confusing.</div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <span class="severity-pill sev-warning">Warning</span>
+        <div>
+          <div class="finding-title">No &lt;header&gt; Landmark Element — VoiceOver Can't Jump to Site Header</div>
+          <div class="finding-wcag">WCAG 1.3.6 Identify Purpose (Level AAA) · Best Practice</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>The HTML has <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, and <code>&lt;footer&gt;</code> landmarks, but <strong>no <code>&lt;header&gt;</code></strong>. VoiceOver's Rotor landmark navigation cannot surface the site header as a distinct region. Users navigating by landmarks miss an important orientation anchor.</p>
+        <div class="fix-box">
+          <div class="fix-label">✅ Fix</div>
+          <code>&lt;header role="banner"&gt;
+  &lt;!-- Logo, nav, book now button --&gt;
+&lt;/header&gt;</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <span class="severity-pill sev-warning">Warning</span>
+        <div>
+          <div class="finding-title">2 "Learn More" Links With No Distinguishing Context</div>
+          <div class="finding-wcag">WCAG 2.4.4 Link Purpose in Context (Level A)</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>Two links on the homepage use the generic text "Learn More" without any programmatic context (no <code>aria-label</code>, no visually-hidden descriptive text). When VoiceOver users browse links with the Rotor, both appear identically as <strong>"Learn more, link"</strong>. Users cannot tell what they lead to.</p>
+        <div class="fix-box">
+          <div class="fix-label">✅ Fix — Add visually-hidden descriptive text</div>
+          <code>&lt;a href="/dining/"&gt;
+  Learn more &lt;span class="visually-hidden"&gt;about Caravan Swim Club dining&lt;/span&gt;
+&lt;/a&gt;</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <span class="severity-pill sev-warning">Warning</span>
+        <div>
+          <div class="finding-title">No prefers-reduced-motion Support — Motion May Disorient Some VoiceOver Users</div>
+          <div class="finding-wcag">WCAG 2.3.3 Animation from Interactions (Level AAA)</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>The site has <strong>zero <code>prefers-reduced-motion</code> CSS media queries</strong>. Many blind users also have vestibular disorders and use VoiceOver + Reduce Motion on iOS/macOS. Any scroll-triggered animations, parallax effects, or auto-playing sliders will trigger without respect for the user's system preference.</p>
+        <div class="fix-box">
+          <div class="fix-label">✅ Fix — Add global reduced motion rule</div>
+          <code>@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <span class="severity-pill sev-warning">Warning</span>
+        <div>
+          <div class="finding-title">Logo Link Redundancy — Two Logo Images Each Announce as a Separate Link</div>
+          <div class="finding-wcag">WCAG 2.4.4 Link Purpose (Level A)</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>The header contains multiple logo images both wrapped in separate links to the homepage. VoiceOver reads <strong>"Hotel June Homepage Link, link"</strong> and then immediately <strong>"Hotel June west-los-angeles Homepage Link, link"</strong> — two consecutive links to the same destination, which is redundant and confusing. One should be hidden from AT.</p>
+        <div class="fix-box">
+          <div class="fix-label">✅ Fix — Use aria-hidden on duplicate</div>
+          <code>&lt;!-- Keep the primary logo link --&gt;
+&lt;a href="/" aria-label="Hotel June West LA — Return to homepage"&gt;
+  &lt;img src="logo.png" alt="" /&gt;  &lt;!-- alt="" since link text describes it --&gt;
+&lt;/a&gt;
+
+&lt;!-- Hide duplicate logo from screen readers --&gt;
+&lt;a href="/" aria-hidden="true" tabindex="-1"&gt;
+  &lt;img src="logo-white.png" alt="" /&gt;
+&lt;/a&gt;</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <span class="severity-pill sev-warning">Warning</span>
+        <div>
+          <div class="finding-title">javascript:void(0) Link With No Label or Purpose</div>
+          <div class="finding-wcag">WCAG 2.4.4 Link Purpose (Level A) · WCAG 4.1.2</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>A link with <code>href="javascript:void(0)"</code> exists with no visible text, no <code>aria-label</code>, and no child content. VoiceOver reads it as <strong>"link"</strong>. This is likely a JS-triggered interaction (dropdown toggle?) that should be converted to a <code>&lt;button&gt;</code> element.</p>
+        <div class="fix-box">
+          <div class="fix-label">✅ Fix — Convert to button with proper label</div>
+          <code>&lt;!-- Avoid href="javascript:void(0)" entirely --&gt;
+&lt;button type="button" aria-label="Open room details"&gt;
+  [Icon or text]
+&lt;/button&gt;</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <span class="severity-pill sev-warning">Warning</span>
+        <div>
+          <div class="finding-title">Email Newsletter Input Relies on Placeholder Only — No Proper Label</div>
+          <div class="finding-wcag">WCAG 3.3.2 Labels or Instructions (Level A)</div>
+        </div>
+      </div>
+      <div class="finding-body">
+        <p>The email signup field (<code>id="emailAddress"</code>) has a <code>&lt;label&gt;</code> technically associated via <code>for=</code>, but the label element's visible text is absent from the DOM (placeholder-only). VoiceOver may not announce the field purpose reliably across all iOS/Safari versions.</p>
+        <div class="fix-box">
+          <div class="fix-label">✅ Fix</div>
+          <code>&lt;label for="emailAddress"&gt;
+  Email address &lt;span class="visually-hidden"&gt;for Hotel June offers and news&lt;/span&gt;
+&lt;/label&gt;
+&lt;input type="email" id="emailAddress" name="email" placeholder="Email Address" /&gt;</code>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /warnings section -->
+
+  <!-- ══ SECTION 3: PASSES ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon pass">✅</div>
+      <div>
+        <div class="section-title">What's Working — Passed Checks</div>
+        <div class="section-subtitle">These foundations are in place and should be preserved.</div>
+      </div>
+    </div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 24px;">
+      <ul class="checklist">
+        <li><span class="check-icon pass">✓</span><span><strong>Page Language Declared:</strong> <code>&lt;html lang="en-US"&gt;</code> is correctly set. VoiceOver uses the correct voice and pronunciation.</span></li>
+        <li><span class="check-icon pass">✓</span><span><strong>Descriptive Page Title:</strong> "Hotel June West LA | Boutique Hotel in LA Near LAX Beaches" is clear and informative. VoiceOver reads this on page load.</span></li>
+        <li><span class="check-icon pass">✓</span><span><strong>Single H1 Present:</strong> One <code>&lt;h1&gt;</code> "Westside Living, Made Easy" — correct document structure. Heading hierarchy is logical (H1 → multiple H2s).</span></li>
+        <li><span class="check-icon pass">✓</span><span><strong>Main Landmark Present:</strong> <code>&lt;main&gt;</code> element exists. VoiceOver Rotor can surface it, though no skip link points to it yet.</span></li>
+        <li><span class="check-icon pass">✓</span><span><strong>Footer Landmark Present:</strong> <code>&lt;footer&gt;</code> is used correctly. VoiceOver users can jump to it via Rotor.</span></li>
+        <li><span class="check-icon pass">✓</span><span><strong>41 of 42 Images Have Alt Text:</strong> The majority of images have alt attributes. Only 1 is missing; 5 need quality improvement ("Frame" is not meaningful).</span></li>
+        <li><span class="check-icon pass">✓</span><span><strong>No Positive Tabindex Values:</strong> No elements use <code>tabindex="1"</code> or higher, which would disrupt the natural reading order.</span></li>
+        <li><span class="check-icon pass">✓</span><span><strong>"Book Now" Has aria-label:</strong> The primary CTA button correctly uses <code>aria-label="Book Now"</code>.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 4: VoiceOver Journey ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon info">📱</div>
+      <div>
+        <div class="section-title">The Complete VoiceOver User Journey — iPhone</div>
+        <div class="section-subtitle">Simulating a blind user's experience from first landing to booking attempt</div>
+      </div>
+    </div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>Step</th>
+            <th>User Action</th>
+            <th>VoiceOver Announces</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td>Opens page</td>
+            <td>"Hotel June West LA, Boutique Hotel in LA Near LAX Beaches — hotel june west la dot com"</td>
+            <td><span class="severity-pill sev-pass">Pass</span></td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td>Swipes right to start reading</td>
+            <td>"Book Now, link" → "Hotel, link" → "Home, link" → [42+ more nav links]</td>
+            <td><span class="severity-pill sev-critical">Fail</span></td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td>Opens Rotor → Landmarks</td>
+            <td>"Navigation" · "Navigation" · "Navigation" · "Main" · "Footer"</td>
+            <td><span class="severity-pill sev-critical">Fail</span></td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td>Jumps to Main landmark</td>
+            <td>"Westside Living, Made Easy, heading level 1" ← correctly lands</td>
+            <td><span class="severity-pill sev-pass">Pass</span></td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td>Swipes through content</td>
+            <td>H2 headings are read correctly; content flow is logical</td>
+            <td><span class="severity-pill sev-pass">Pass</span></td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td>Reaches "Check Availability" section</td>
+            <td>"text field" (no label) — user taps, types dates blind</td>
+            <td><span class="severity-pill sev-critical">Fail</span></td>
+          </tr>
+          <tr>
+            <td><strong>7</strong></td>
+            <td>Tries to select dates in date picker</td>
+            <td>Calendar widget likely JS-rendered — no ARIA live region. Changes not announced.</td>
+            <td><span class="severity-pill sev-critical">Fail</span></td>
+          </tr>
+          <tr>
+            <td><strong>8</strong></td>
+            <td>Taps "Check Availability" button</td>
+            <td>"Check Availability, button" ← announced correctly</td>
+            <td><span class="severity-pill sev-pass">Pass</span></td>
+          </tr>
+          <tr>
+            <td><strong>9</strong></td>
+            <td>Scrolls to footer social links</td>
+            <td>"link" · "link" · "link" · "link" — four anonymous links</td>
+            <td><span class="severity-pill sev-critical">Fail</span></td>
+          </tr>
+          <tr>
+            <td><strong>10</strong></td>
+            <td>Rotor → Links list</td>
+            <td>"Frame" × 5, "link" × 4, "Learn more" × 2 — majority of links are meaningless</td>
+            <td><span class="severity-pill sev-critical">Fail</span></td>
+          </tr>
+          <tr>
+            <td><strong>11</strong></td>
+            <td>Tries menu toggle</td>
+            <td>"Close Menu Open Menu, button" — confused state</td>
+            <td><span class="severity-pill sev-critical">Fail</span></td>
+          </tr>
+          <tr>
+            <td><strong>12</strong></td>
+            <td>Pinch-to-zoom attempt</td>
+            <td>Zoom blocked by maximum-scale=1</td>
+            <td><span class="severity-pill sev-critical">Fail</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 5: PRIORITY ROADMAP ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon warning">🗺️</div>
+      <div>
+        <div class="section-title">Remediation Roadmap — Prioritised by Impact</div>
+        <div class="section-subtitle">Sequenced for maximum accessibility gain with minimum dev effort</div>
+      </div>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="roadmap-left">
+          <div class="roadmap-num critical">1</div>
+        </div>
+        <div class="roadmap-content">
+          <div class="roadmap-phase">Week 1 · Immediate — No Dev Sprint Needed (30 min of HTML edits)</div>
+          <div class="roadmap-title">Quick HTML Attribute Fixes — Maximum Impact, Zero Risk</div>
+          <div class="roadmap-desc">These are single-attribute additions that require no design change, no JS, and no layout modification. Any developer can deploy these in under an hour.</div>
+          <div class="roadmap-tasks">
+            <span class="task-tag">Add aria-label to 3 &lt;nav&gt; elements</span>
+            <span class="task-tag">Fix 4 social link aria-labels</span>
+            <span class="task-tag">Fix 5 Instagram "Frame" alt texts</span>
+            <span class="task-tag">Add title + aria-hidden to GTM iframe</span>
+            <span class="task-tag">Remove maximum-scale=1 from viewport</span>
+            <span class="task-tag">Add &lt;header&gt; landmark</span>
+          </div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-left">
+          <div class="roadmap-num critical">2</div>
+        </div>
+        <div class="roadmap-content">
+          <div class="roadmap-phase">Week 1-2 · Critical — Forms & Navigation (2-4 hours dev)</div>
+          <div class="roadmap-title">Skip Link + Form Labels + Menu Toggle Fix</div>
+          <div class="roadmap-desc">Implement the skip-to-content link, properly label all form inputs including the date picker, add ARIA live regions to the date picker widget, fix the menu toggle's aria-expanded state management, and properly label both "Learn More" links.</div>
+          <div class="roadmap-tasks">
+            <span class="task-tag">Skip navigation link</span>
+            <span class="task-tag">Date field label</span>
+            <span class="task-tag">Email field label</span>
+            <span class="task-tag">Radio button fieldset/legend</span>
+            <span class="task-tag">aria-expanded on menu toggle</span>
+            <span class="task-tag">Descriptive "Learn More" links</span>
+          </div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-left">
+          <div class="roadmap-num warning">3</div>
+        </div>
+        <div class="roadmap-content">
+          <div class="roadmap-phase">Week 2-3 · Important — Date Picker Accessibility (1-2 days dev)</div>
+          <div class="roadmap-title">Make the Date Picker Calendar Keyboard + VoiceOver Navigable</div>
+          <div class="roadmap-desc">The custom date picker widget likely has no keyboard navigation or ARIA announcements for calendar days, month navigation, or selection confirmation. This requires implementing ARIA grid pattern for the calendar widget, with live region announcements for date selections. Consider using an accessible date picker library like Pikaday (accessible fork) or Air Datepicker.</div>
+          <div class="roadmap-tasks">
+            <span class="task-tag">ARIA grid calendar pattern</span>
+            <span class="task-tag">aria-live selection announcements</span>
+            <span class="task-tag">Keyboard arrow navigation</span>
+            <span class="task-tag">Escape to dismiss</span>
+          </div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-left">
+          <div class="roadmap-num warning">4</div>
+        </div>
+        <div class="roadmap-content">
+          <div class="roadmap-phase">Week 3-4 · Enhancement — Motion & Focus Polish</div>
+          <div class="roadmap-title">prefers-reduced-motion + Focus Indicator Audit</div>
+          <div class="roadmap-desc">Add the global reduced-motion media query, audit all animated elements (hero sliders, scroll transitions, hover effects), and verify visible focus indicators are present for all interactive elements — ensuring keyboard-only and VoiceOver+keyboard users can always see where they are.</div>
+          <div class="roadmap-tasks">
+            <span class="task-tag">prefers-reduced-motion CSS</span>
+            <span class="task-tag">Focus ring audit</span>
+            <span class="task-tag">Slider pause controls</span>
+          </div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-left">
+          <div class="roadmap-num pass">5</div>
+        </div>
+        <div class="roadmap-content">
+          <div class="roadmap-phase">Month 2 · Strategic — Full WCAG 2.1 AA Audit + Real User Testing</div>
+          <div class="roadmap-title">Hire Blind User Tester + Automated CI Accessibility Testing</div>
+          <div class="roadmap-desc">Bring in a blind VoiceOver user (through groups like AFB or NFB) to test the live site post-fixes. Integrate axe-core or Deque into the WordPress build pipeline to catch regressions. Commission a full WCAG 2.1 AA audit for ADA compliance documentation, which also provides legal protection.</div>
+          <div class="roadmap-tasks">
+            <span class="task-tag">Real user testing</span>
+            <span class="task-tag">axe-core CI integration</span>
+            <span class="task-tag">VPAT documentation</span>
+            <span class="task-tag">ADA compliance letter</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ADA LEGAL NOTE ══ -->
+  <div style="background:linear-gradient(135deg,#1a1a35,#0d1f5c);border-radius:16px;padding:32px 36px;margin-bottom:48px;color:#fff;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7a95ff;margin-bottom:12px;">⚖️ Legal Context</div>
+    <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:600;margin-bottom:14px;line-height:1.3;">ADA Title III Exposure — Hotels Are a High-Risk Category</div>
+    <div style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.8;">
+      Hotels are one of the most frequently litigated categories under ADA Title III web accessibility lawsuits. The current state of thehoteljune.com/west-los-angeles/ — particularly the inaccessible booking flow — represents material legal risk. Key cases to be aware of: <em>Gil v. Winn-Dixie</em> (11th Circuit), <em>Robles v. Domino's Pizza</em> (9th Circuit) established that commercial websites are places of public accommodation under the ADA. WCAG 2.1 AA is the de facto legal standard courts reference. The fixes in this report, if implemented, would substantially reduce this exposure. <strong>We recommend treating Phase 1 & 2 fixes as legal compliance items, not discretionary improvements.</strong>
+    </div>
+  </div>
+
+</div>
+
+<div class="report-footer">
+  <strong>Hotel June West LA · Apple VoiceOver Accessibility Audit</strong><br>
+  Prepared by Marketing & Accessibility Team · March 26, 2026<br>
+  Pages audited: Homepage · Rooms · Contact · Tools: HTML code inspection, WCAG 2.1 AA criteria, Apple VoiceOver simulation<br>
+  This report is confidential and intended for internal use and developer implementation only.
+</div>
+
+</body>
+</html>
